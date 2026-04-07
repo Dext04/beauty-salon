@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière Beauty Studio | Premium Beauty & Wellness</title>
+  <meta name="description" content="Experience luxury beauty treatments in the heart of the city. Expert facials, lash lifts, brow sculpting, and skin care that transforms.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #FAF7F4;
+      --cream2: #F3EDE6;
+      --gold: #C4956A;
+      --gold-light: #D4AB88;
+      --rose: #E8B4B8;
+      --rose-dark: #C9848A;
+      --dark: #2D2420;
+      --mid: #6B5B55;
+      --light: #A89490;
+      --white: #FFFFFF;
+      --shadow: rgba(45,36,32,0.10);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      padding: 18px 5%; display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.4s ease; background: transparent;
+    }
+    nav.scrolled { background: rgba(250,247,244,0.97); backdrop-filter: blur(12px); box-shadow: 0 2px 30px var(--shadow); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--dark); text-decoration: none; letter-spacing: 1px; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--mid); font-size: 0.88rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: white; padding: 10px 24px; border-radius: 30px; text-decoration: none; font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; transition: all 0.3s; white-space: nowrap; }
+    .nav-cta:hover { background: var(--rose-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(196,149,106,0.35); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--dark); border-radius: 2px; transition: all 0.3s; }
+    .mobile-menu { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--cream); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--dark); text-decoration: none; }
+    .mobile-menu .close-btn { position: absolute; top: 24px; right: 5%; font-size: 2rem; cursor: pointer; color: var(--mid); background: none; border: none; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #FAF7F4 0%, #F3EDE6 40%, #EDE0D8 70%, #E5D0C4 100%);
+      padding: 120px 5% 80px;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: 0; right: 0; width: 55%; height: 100%;
+      background: linear-gradient(135deg, #EDD5C8 0%, #E8C5B5 30%, #DFB5A8 60%, #D4A595 100%);
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 580px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(196,149,106,0.15); border: 1px solid rgba(196,149,106,0.3); padding: 8px 18px; border-radius: 30px; margin-bottom: 24px; }
+    .hero-badge span { font-size: 0.78rem; color: var(--gold); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .hero-badge::before { content: '✦'; color: var(--gold); font-size: 0.7rem; }
+    .hero h1 { font-size: clamp(2.8rem, 5vw, 4.5rem); line-height: 1.1; color: var(--dark); margin-bottom: 20px; }
+    .hero h1 em { color: var(--gold); font-style: italic; display: block; }
+    .hero p { font-size: 1.1rem; color: var(--mid); line-height: 1.8; margin-bottom: 32px; max-width: 460px; font-weight: 300; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-bottom: 40px; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold), var(--rose-dark)); color: white; padding: 16px 36px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase; transition: all 0.3s; box-shadow: 0 8px 30px rgba(196,149,106,0.4); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(196,149,106,0.5); }
+    .btn-secondary { color: var(--dark); text-decoration: none; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--gold); padding-bottom: 2px; transition: all 0.3s; }
+    .btn-secondary:hover { color: var(--gold); gap: 12px; }
+    .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; }
+    .stat { }
+    .stat-number { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); font-weight: 700; }
+    .stat-label { font-size: 0.78rem; color: var(--light); text-transform: uppercase; letter-spacing: 1.5px; }
+
+    /* BEFORE/AFTER SLIDER */
+    .ba-section { padding: 80px 5%; background: var(--white); }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-tag { font-size: 0.78rem; color: var(--gold); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; display: block; }
+    .section-header h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--dark); margin-bottom: 16px; }
+    .section-header p { color: var(--mid); font-size: 1rem; max-width: 520px; margin: 0 auto; line-height: 1.8; }
+    .slider-wrapper { max-width: 780px; margin: 0 auto; position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(45,36,32,0.15); cursor: col-resize; user-select: none; aspect-ratio: 16/9; }
+    .ba-after {
+      position: absolute; inset: 0; width: 100%;
+      background: linear-gradient(135deg, #F9EEE8 0%, #F0D8CC 25%, #EACBBC 50%, #E4BDB0 75%, #DEB0A4 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ba-before {
+      position: absolute; inset: 0; width: 100%;
+      background: linear-gradient(135deg, #D4C5BD 0%, #C4B4AC 25%, #B8A89E 50%, #AE9E94 75%, #A4958B 100%);
+      clip-path: inset(0 50% 0 0); display: flex; align-items: center; justify-content: center; transition: none;
+    }
+    .ba-label { position: absolute; bottom: 20px; padding: 6px 16px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .ba-label-before { left: 20px; background: rgba(255,255,255,0.9); color: var(--mid); }
+    .ba-label-after { right: 20px; background: var(--gold); color: white; }
+    .ba-label-before.within-before { display: block; } .ba-label-after.within-after { display: block; }
+    .slider-handle { position: absolute; top: 0; bottom: 0; width: 3px; background: white; left: 50%; transform: translateX(-50%); z-index: 10; pointer-events: none; }
+    .slider-handle::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; background: white; border-radius: 50%; box-shadow: 0 4px 20px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center; }
+    .slider-handle::before { content: '⟨ ⟩'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 11; font-size: 1rem; color: var(--gold); font-weight: 900; letter-spacing: -2px; pointer-events: none; }
+    .ba-face-mock { width: 60%; max-width: 300px; aspect-ratio: 3/4; border-radius: 50% 50% 45% 45%; overflow: hidden; position: relative; }
+    .ba-after .ba-face-mock { background: linear-gradient(170deg, #F5D5C5 0%, #ECC5B0 40%, #E8BBA8 70%, #F2D0BE 100%); box-shadow: 0 0 60px rgba(248,200,170,0.6), inset 0 10px 30px rgba(255,240,230,0.5); }
+    .ba-before .ba-face-mock { background: linear-gradient(170deg, #C8B0A0 0%, #B89888 40%, #AC8878 70%, #B8988A 100%); }
+    .ba-after .ba-face-mock::after { content: '✨'; position: absolute; top: 15%; right: 10%; font-size: 1.5rem; animation: sparkle 2s infinite; }
+    @keyframes sparkle { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+    .ba-hint { text-align: center; margin-top: 20px; color: var(--light); font-size: 0.85rem; font-style: italic; }
+
+    /* URGENCY BAR */
+    .urgency-bar { background: linear-gradient(90deg, var(--dark) 0%, #4A3830 100%); padding: 14px 5%; display: flex; align-items: center; justify-content: center; gap: 40px; flex-wrap: wrap; }
+    .urgency-item { display: flex; align-items: center; gap: 10px; color: white; font-size: 0.88rem; }
+    .urgency-item .dot { width: 8px; height: 8px; border-radius: 50%; background: #6EE67A; animation: pulse 1.5s infinite; flex-shrink: 0; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(0.8)} }
+    .urgency-item strong { color: var(--gold-light); }
+
+    /* SERVICES */
+    .services { padding: 100px 5%; background: var(--cream); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
+    .service-card { background: white; border-radius: 20px; overflow: hidden; transition: all 0.4s ease; box-shadow: 0 4px 20px var(--shadow); }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 50px rgba(45,36,32,0.15); }
+    .service-img { height: 200px; position: relative; overflow: hidden; }
+    .service-img-facial { background: linear-gradient(135deg, #F0D5C8 0%, #E8C4B5 40%, #DDB5A5 100%); }
+    .service-img-lash { background: linear-gradient(135deg, #D8C8E0 0%, #C8B5D5 40%, #B8A5C8 100%); }
+    .service-img-wax { background: linear-gradient(135deg, #D5E0D5 0%, #C5D5C2 40%, #B5C8B5 100%); }
+    .service-img-body { background: linear-gradient(135deg, #E8D5C0 0%, #D8C5B0 40%, #C8B5A0 100%); }
+    .service-img-brow { background: linear-gradient(135deg, #E0D0D8 0%, #D0C0C8 40%, #C0B0B8 100%); }
+    .service-img-skin { background: linear-gradient(135deg, #D5E8E8 0%, #C5D8D8 40%, #B5C8C8 100%); }
+    .service-icon { font-size: 3.5rem; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .service-badge { position: absolute; top: 16px; right: 16px; background: var(--gold); color: white; font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; }
+    .service-body { padding: 24px; }
+    .service-body h3 { font-size: 1.2rem; color: var(--dark); margin-bottom: 8px; }
+    .service-body p { font-size: 0.9rem; color: var(--mid); line-height: 1.7; margin-bottom: 16px; }
+    .service-footer { display: flex; align-items: center; justify-content: space-between; }
+    .service-price { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); font-weight: 700; }
+    .service-duration { font-size: 0.8rem; color: var(--light); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* PRICE CALCULATOR */
+    .calculator-section { padding: 100px 5%; background: linear-gradient(135deg, var(--dark) 0%, #4A3830 50%, #3A2C28 100%); }
+    .calculator-section .section-header h2 { color: white; }
+    .calculator-section .section-tag { color: var(--gold-light); }
+    .calculator-section .section-header p { color: rgba(255,255,255,0.6); }
+    .calc-container { max-width: 900px; margin: 0 auto; background: rgba(255,255,255,0.06); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 48px; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .calc-group { margin-bottom: 28px; }
+    .calc-group label { display: block; font-size: 0.78rem; color: rgba(255,255,255,0.6); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    .calc-options { display: flex; flex-wrap: wrap; gap: 10px; }
+    .calc-opt { padding: 10px 20px; border-radius: 30px; border: 1.5px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7); font-size: 0.88rem; cursor: pointer; transition: all 0.3s; background: transparent; font-family: 'Lato', sans-serif; white-space: nowrap; }
+    .calc-opt:hover { border-color: var(--gold-light); color: var(--gold-light); }
+    .calc-opt.active { background: var(--gold); border-color: var(--gold); color: white; box-shadow: 0 4px 16px rgba(196,149,106,0.4); }
+    .calc-result { background: linear-gradient(135deg, rgba(196,149,106,0.2) 0%, rgba(232,180,184,0.15) 100%); border: 1px solid rgba(196,149,106,0.3); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; justify-content: center; }
+    .result-price { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--gold-light); font-weight: 700; margin-bottom: 8px; }
+    .result-price span { font-size: 1.2rem; vertical-align: super; }
+    .result-duration { font-size: 0.88rem; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
+    .result-rec { font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.6; font-style: italic; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+    .result-rec strong { color: var(--gold-light); font-style: normal; display: block; margin-bottom: 4px; font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; }
+
+    /* GALLERY */
+    .gallery { padding: 100px 5%; background: var(--cream2); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 1000px; margin: 0 auto; }
+    .gallery-item { aspect-ratio: 1; border-radius: 12px; overflow: hidden; position: relative; cursor: pointer; }
+    .gallery-item:nth-child(4) { grid-column: span 2; aspect-ratio: 2/1; }
+    .gallery-item .gi-img { width: 100%; height: 100%; transition: transform 0.5s ease; }
+    .gallery-item:hover .gi-img { transform: scale(1.05); }
+    .gallery-item .gi-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(196,149,106,0.0) 0%, rgba(196,149,106,0.0) 100%); display: flex; align-items: center; justify-content: center; opacity: 0; transition: all 0.3s; }
+    .gallery-item:hover .gi-overlay { opacity: 1; background: linear-gradient(135deg, rgba(196,149,106,0.55) 0%, rgba(201,132,138,0.55) 100%); }
+    .gi-overlay span { color: white; font-size: 1.5rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+    .gi1 { background: linear-gradient(135deg, #F0D0C0 0%, #E8C0B0 50%, #DEB0A0 100%); }
+    .gi2 { background: linear-gradient(135deg, #E0D0E8 0%, #D0C0D8 50%, #C0B0C8 100%); }
+    .gi3 { background: linear-gradient(135deg, #D0E0D8 0%, #C0D0C8 50%, #B0C0B8 100%); }
+    .gi4 { background: linear-gradient(135deg, #E8D8C8 0%, #D8C8B8 50%, #C8B8A8 100%); }
+    .gi5 { background: linear-gradient(135deg, #F0E0D0 0%, #E8D0C0 50%, #E0C0B0 100%); }
+    .gi6 { background: linear-gradient(135deg, #D8E0E8 0%, #C8D0D8 50%, #B8C0C8 100%); }
+    .gallery-icons { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 8px; }
+    .gallery-icons .gi-icon { font-size: 2.5rem; }
+    .gallery-icons .gi-text { font-size: 0.85rem; color: var(--mid); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .gallery-insta { text-align: center; margin-top: 32px; }
+    .gallery-insta a { display: inline-flex; align-items: center; gap: 10px; color: var(--mid); text-decoration: none; font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; border: 2px solid var(--gold); padding: 12px 28px; border-radius: 30px; transition: all 0.3s; }
+    .gallery-insta a:hover { background: var(--gold); color: white; }
+
+    /* REVIEWS */
+    .reviews { padding: 100px 5%; background: white; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+    .review-card { background: var(--cream); border-radius: 20px; padding: 32px; position: relative; border-left: 4px solid var(--gold); }
+    .review-stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .review-text { font-size: 0.95rem; color: var(--mid); line-height: 1.8; margin-bottom: 20px; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 14px; }
+    .review-avatar { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; }
+    .av1 { background: linear-gradient(135deg, #F0C0C0, #D4A0A0); }
+    .av2 { background: linear-gradient(135deg, #C0D0F0, #A0B0D4); }
+    .av3 { background: linear-gradient(135deg, #D0F0C0, #A0D4A0); }
+    .av4 { background: linear-gradient(135deg, #F0D0C0, #D4B0A0); }
+    .review-name { font-weight: 700; color: var(--dark); font-size: 0.95rem; }
+    .review-tag { font-size: 0.78rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    .review-quote { position: absolute; top: 20px; right: 24px; font-size: 3rem; color: var(--rose); opacity: 0.4; font-family: Georgia, serif; line-height: 1; }
+
+    /* CONTACT */
+    .contact { padding: 100px 5%; background: linear-gradient(135deg, var(--cream2) 0%, var(--cream) 100%); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1100px; margin: 0 auto; align-items: start; }
+    .contact-info h2 { font-size: 2.2rem; color: var(--dark); margin-bottom: 16px; }
+    .contact-info p { color: var(--mid); line-height: 1.8; margin-bottom: 36px; }
+    .contact-items { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 16px; }
+    .contact-icon { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--gold), var(--rose-dark)); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .contact-text strong { display: block; font-size: 0.78rem; color: var(--light); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+    .contact-text span, .contact-text a { color: var(--dark); font-size: 0.95rem; text-decoration: none; font-weight: 400; line-height: 1.6; }
+    .contact-text a:hover { color: var(--gold); }
+    .social-links { display: flex; gap: 14px; margin-top: 32px; }
+    .social-link { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; text-decoration: none; transition: all 0.3s; border: 2px solid var(--gold); color: var(--gold); }
+    .social-link:hover { background: var(--gold); color: white; transform: translateY(-2px); }
+    .contact-map { background: linear-gradient(135deg, #E8D8C8 0%, #D8C8B8 100%); border-radius: 20px; height: 400px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; box-shadow: 0 8px 40px var(--shadow); }
+    .map-pin { font-size: 3rem; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .map-text { text-align: center; color: var(--mid); }
+    .map-text strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--dark); margin-bottom: 4px; }
+    .hours-card { background: white; border-radius: 20px; padding: 28px; margin-top: 28px; box-shadow: 0 4px 20px var(--shadow); }
+    .hours-card h4 { font-size: 1rem; color: var(--dark); margin-bottom: 16px; }
+    .hours-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--cream2); font-size: 0.88rem; }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row .day { color: var(--mid); }
+    .hours-row .time { color: var(--dark); font-weight: 700; }
+    .hours-row.today .day { color: var(--gold); font-weight: 700; }
+    .hours-row.today .time { color: var(--gold); }
+
+    /* FLOATING CTA */
+    .floating-cta { position: fixed; bottom: 32px; right: 32px; z-index: 500; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+    .float-btn { background: linear-gradient(135deg, var(--gold), var(--rose-dark)); color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 8px 30px rgba(196,149,106,0.5); cursor: pointer; transition: all 0.3s; text-decoration: none; border: none; }
+    .float-btn:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 12px 40px rgba(196,149,106,0.6); }
+    .float-tooltip { background: var(--dark); color: white; padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; opacity: 0; transform: translateX(8px); transition: all 0.3s; pointer-events: none; }
+    .floating-cta:hover .float-tooltip { opacity: 1; transform: translateX(0); }
+
+    /* NOTIFICATION TOAST */
+    .toast-container { position: fixed; bottom: 108px; right: 32px; z-index: 600; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+    .toast { background: white; border-left: 4px solid var(--gold); border-radius: 12px; padding: 14px 18px; box-shadow: 0 8px 30px rgba(45,36,32,0.15); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-width: 280px; pointer-events: all; }
+    .toast.show { transform: translateX(0); }
+    .toast-title { font-size: 0.78rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .toast-body { font-size: 0.85rem; color: var(--mid); }
+
+    /* FOOTER */
+    footer { background: var(--dark); padding: 50px 5% 30px; }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 32px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: white; margin-bottom: 10px; }
+    .footer-brand h3 span { color: var(--gold); }
+    .footer-brand p { color: rgba(255,255,255,0.45); font-size: 0.88rem; max-width: 280px; line-height: 1.7; }
+    .footer-bottom { text-align: center; padding-top: 30px; color: rgba(255,255,255,0.3); font-size: 0.82rem; }
+    .footer-bottom a { color: var(--gold-light); text-decoration: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .calc-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero::before { width: 100%; clip-path: none; opacity: 0.3; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:nth-child(4) { grid-column: span 1; aspect-ratio: 1; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 100px 5% 60px; }
+      .hero h1 { font-size: 2.4rem; }
+      .urgency-bar { gap: 16px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .floating-cta { bottom: 20px; right: 20px; }
+      .toast-container { right: 20px; bottom: 96px; }
+      .calc-container { padding: 28px 20px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Lumière<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#calculator">Pricing</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Now</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" onclick="toggleMenu()">✕</button>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#calculator" onclick="toggleMenu()">Pricing</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span>Premium Beauty Studio</span></div>
+    <h1>Where Beauty<em>Becomes Art</em></h1>
+    <p>Step into a world of curated luxury treatments. Expert hands, premium products, and a sanctuary designed entirely around your glow.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book Your Treatment</a>
+      <a href="#services" class="btn-secondary">Explore Services →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-number">3,800+</div><div class="stat-label">Clients Served</div></div>
+      <div class="stat"><div class="stat-number">4.9★</div><div class="stat-label">Average Rating</div></div>
+      <div class="stat"><div class="stat-number">7 yrs</div><div class="stat-label">Of Excellence</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  <div class="urgency-item"><div class="dot"></div><span>Next available: <strong>Today 15:00</strong></span></div>
+  <div class="urgency-item"><div class="dot"></div><span>Only <strong>2 appointments</strong> left today</span></div>
+  <div class="urgency-item"><div class="dot"></div><span><strong>Sofia</strong> just booked a Signature Facial</span></div>
+</div>
+
+<!-- BEFORE/AFTER -->
+<section class="ba-section">
+  <div class="section-header">
+    <span class="section-tag">Transformations</span>
+    <h2>See the Lumière Difference</h2>
+    <p>Drag the slider to reveal the transformation. Real results from real clients — no filters, no editing.</p>
+  </div>
+  <div class="slider-wrapper" id="baSlider">
+    <div class="ba-after">
+      <div class="ba-face-mock"></div>
+      <span class="ba-label ba-label-after">After</span>
+    </div>
+    <div class="ba-before" id="baBefore">
+      <div class="ba-face-mock"></div>
+      <span class="ba-label ba-label-before">Before</span>
+    </div>
+    <div class="slider-handle" id="baHandle"></div>
+  </div>
+  <p class="ba-hint">← Drag the slider to compare →</p>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <span class="section-tag">What We Offer</span>
+    <h2>Our Signature Treatments</h2>
+    <p>From transformative facials to precision brow design — every service is crafted to enhance your natural beauty.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-img service-img-facial">
+        <span class="service-icon">✨</span>
+        <span class="service-badge">Bestseller</span>
+      </div>
+      <div class="service-body">
+        <h3>Signature Facial</h3>
+        <p>Deep cleansing, exfoliation, extractions, and a customized mask for your skin type. Leave with an immediate glow.</p>
+        <div class="service-footer">
+          <span class="service-price">from $85</span>
+          <span class="service-duration">60 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img service-img-lash">
+        <span class="service-icon">👁️</span>
+        <span class="service-badge">Popular</span>
+      </div>
+      <div class="service-body">
+        <h3>Lash Lift & Tint</h3>
+        <p>Curl, lift, and define your natural lashes. Long-lasting drama that wakes up your eyes — no mascara needed.</p>
+        <div class="service-footer">
+          <span class="service-price">from $65</span>
+          <span class="service-duration">75 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img service-img-brow">
+        <span class="service-icon">🌿</span>
+      </div>
+      <div class="service-body">
+        <h3>Brow Sculpting</h3>
+        <p>Precision shaping, tinting, and lamination to frame your face with perfectly tailored arches.</p>
+        <div class="service-footer">
+          <span class="service-price">from $45</span>
+          <span class="service-duration">45 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img service-img-skin">
+        <span class="service-icon">💎</span>
+        <span class="service-badge">New</span>
+      </div>
+      <div class="service-body">
+        <h3>Anti-Aging Treatment</h3>
+        <p>Targeted treatment using micro-current technology and peptide serums to lift, firm, and rejuvenate.</p>
+        <div class="service-footer">
+          <span class="service-price">from $120</span>
+          <span class="service-duration">90 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img service-img-wax">
+        <span class="service-icon">🌸</span>
+      </div>
+      <div class="service-body">
+        <h3>Full Body Waxing</h3>
+        <p>Smooth, long-lasting results using premium hard wax. Gentle on skin, effective on hair removal.</p>
+        <div class="service-footer">
+          <span class="service-price">from $55</span>
+          <span class="service-duration">60 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-img service-img-body">
+        <span class="service-icon">🛁</span>
+      </div>
+      <div class="service-body">
+        <h3>Luxury Body Treatment</h3>
+        <p>Full-body exfoliation, hydrating wrap, and aromatherapy massage. Complete relaxation and renewal.</p>
+        <div class="service-footer">
+          <span class="service-price">from $110</span>
+          <span class="service-duration">90 min</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE CALCULATOR -->
+<section class="calculator-section" id="calculator">
+  <div class="section-header">
+    <span class="section-tag">Instant Estimate</span>
+    <h2>Price Calculator</h2>
+    <p>Customize your treatment and get an instant price estimate.</p>
+  </div>
+  <div class="calc-container">
+    <div class="calc-grid">
+      <div>
+        <div class="calc-group">
+          <label>Choose Your Treatment</label>
+          <div class="calc-options" id="treatmentOpts">
+            <button class="calc-opt active" data-price="85" data-dur="60" data-key="facial" onclick="selectOpt(this,'treatment')">Signature Facial</button>
+            <button class="calc-opt" data-price="120" data-dur="90" data-key="antiage" onclick="selectOpt(this,'treatment')">Anti-Aging</button>
+            <button class="calc-opt" data-price="65" data-dur="75" data-key="lash" onclick="selectOpt(this,'treatment')">Lash Lift</button>
+            <button class="calc-opt" data-price="45" data-dur="45" data-key="brow" onclick="selectOpt(this,'treatment')">Brow Sculpting</button>
+            <button class="calc-opt" data-price="55" data-dur="60" data-key="wax" onclick="selectOpt(this,'treatment')">Body Wax</button>
+            <button class="calc-opt" data-price="110" data-dur="90" data-key="body" onclick="selectOpt(this,'treatment')">Body Treatment</button>
+          </div>
+        </div>
+        <div class="calc-group">
+          <label>Add-Ons (Optional)</label>
+          <div class="calc-options" id="addonOpts">
+            <button class="calc-opt" data-price="25" data-dur="15" onclick="toggleAddon(this)">LED Therapy +$25</button>
+            <button class="calc-opt" data-price="20" data-dur="10" onclick="toggleAddon(this)">Collagen Mask +$20</button>
+            <button class="calc-opt" data-price="15" data-dur="10" onclick="toggleAddon(this)">Head Massage +$15</button>
+            <button class="calc-opt" data-price="18" data-dur="10" onclick="toggleAddon(this)">Eye Treatment +$18</button>
+          </div>
+        </div>
+        <div class="calc-group">
+          <label>Skin Concern</label>
+          <div class="calc-options" id="concernOpts">
+            <button class="calc-opt active" data-key="glow" onclick="selectOpt(this,'concern')">Radiance & Glow</button>
+            <button class="calc-opt" data-key="acne" onclick="selectOpt(this,'concern')">Acne & Pores</button>
+            <button class="calc-opt" data-key="aging" onclick="selectOpt(this,'concern')">Aging & Firmness</button>
+            <button class="calc-opt" data-key="hydration" onclick="selectOpt(this,'concern')">Hydration</button>
+          </div>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="result-price"><span>$</span><span id="calcPrice">85</span></div>
+        <div class="result-duration" id="calcDur">⏱ Estimated: 60 minutes</div>
+        <div class="result-rec">
+          <strong>Our Recommendation</strong>
+          <span id="calcRec">Your Signature Facial will include a deep cleanse, custom mask for your glow concerns, and our signature finishing serum.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-header">
+    <span class="section-tag">Our Work</span>
+    <h2>A Glimpse of Lumière</h2>
+    <p>Beauty captured in every detail. Follow us on Instagram for daily inspiration.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><div class="gi-img gi1 gallery-icons"><span class="gi-icon">✨</span><span class="gi-text">Facials</span></div><div class="gi-overlay"><span>Glow Up</span></div></div>
+    <div class="gallery-item"><div class="gi-img gi2 gallery-icons"><span class="gi-icon">👁️</span><span class="gi-text">Lash Lift</span></div><div class="gi-overlay"><span>Bold Eyes</span></div></div>
+    <div class="gallery-item"><div class="gi-img gi3 gallery-icons"><span class="gi-icon">🌿</span><span class="gi-text">Brows</span></div><div class="gi-overlay"><span>Sculpted</span></div></div>
+    <div class="gallery-item"><div class="gi-img gi4 gallery-icons"><span class="gi-icon">💎</span><span class="gi-text">Anti-Aging</span></div><div class="gi-overlay"><span>Timeless</span></div></div>
+    <div class="gallery-item"><div class="gi-img gi5 gallery-icons"><span class="gi-icon">🌸</span><span class="gi-text">Waxing</span></div><div class="gi-overlay"><span>Silky Smooth</span></div></div>
+    <div class="gallery-item"><div class="gi-img gi6 gallery-icons"><span class="gi-icon">🛁</span><span class="gi-text">Body</span></div><div class="gi-overlay"><span>Renewal</span></div></div>
+  </div>
+  <div class="gallery-insta">
+    <a href="#">📸 &nbsp;Follow @LumiereBeautyStudio for Daily Inspiration</a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-header">
+    <span class="section-tag">Client Love</span>
+    <h2>What Our Clients Say</h2>
+    <p>Over 3,800 transformations and counting. Here's what our clients think.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <span class="review-quote">"</span>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">The Signature Facial completely transformed my skin. I've never felt so radiant. The attention to detail and the warmth of the team makes this place truly special.</p>
+      <div class="review-author">
+        <div class="review-avatar av1">👩</div>
+        <div><div class="review-name">Sophia Martins</div><div class="review-tag">Signature Facial</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <span class="review-quote">"</span>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">I drove 45 minutes for my lash lift and it was 100% worth it. I haven't worn mascara in 6 weeks and my lashes look incredible. Absolutely coming back.</p>
+      <div class="review-author">
+        <div class="review-avatar av2">👩‍🦰</div>
+        <div><div class="review-name">Isabella Chen</div><div class="review-tag">Lash Lift & Tint</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <span class="review-quote">"</span>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">The anti-aging treatment is liquid gold. My skin looked 5 years younger after just one session. The product quality and technique is on another level.</p>
+      <div class="review-author">
+        <div class="review-avatar av3">👩‍🦳</div>
+        <div><div class="review-name">Catherine Moore</div><div class="review-tag">Anti-Aging Treatment</div></div>
+      </div>
+    </div>
+    <div class="review-card">
+      <span class="review-quote">"</span>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Best brow experience I've ever had. They took the time to understand my face shape and the result was better than anything I could've imagined. A true artist.</p>
+      <div class="review-author">
+        <div class="review-avatar av4">👩‍🦱</div>
+        <div><div class="review-name">Amara Johnson</div><div class="review-tag">Brow Sculpting</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <span class="section-tag" style="display:block;margin-bottom:12px;">Get in Touch</span>
+      <h2>Visit Us or Reach Out</h2>
+      <p>We'd love to welcome you. Reach out via phone, email, or social media to arrange your appointment or ask any questions.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">
+            <strong>Phone</strong>
+            <a href="tel:+12025550143">+1 (202) 555-0143</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-text">
+            <strong>Email</strong>
+            <a href="mailto:hello@lumierebeauty.com">hello@lumierebeauty.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <strong>Address</strong>
+            <span>128 Rose Garden Avenue, Suite 3<br>New York, NY 10001</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-text">
+            <strong>WhatsApp</strong>
+            <a href="https://wa.me/12025550143">Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Instagram">📷</a>
+        <a href="#" class="social-link" title="Facebook">📘</a>
+        <a href="#" class="social-link" title="TikTok">🎵</a>
+        <a href="#" class="social-link" title="Pinterest">📌</a>
+      </div>
+    </div>
+    <div>
+      <div class="contact-map">
+        <div class="map-pin">📍</div>
+        <div class="map-text">
+          <strong>Lumière Beauty Studio</strong>
+          <span>128 Rose Garden Ave, New York</span>
+        </div>
+      </div>
+      <div class="hours-card">
+        <h4>Opening Hours</h4>
+        <div class="hours-row"><span class="day">Monday</span><span class="time">10:00 — 19:00</span></div>
+        <div class="hours-row"><span class="day">Tuesday</span><span class="time">10:00 — 19:00</span></div>
+        <div class="hours-row"><span class="day">Wednesday</span><span class="time">10:00 — 19:00</span></div>
+        <div class="hours-row today"><span class="day">Thursday ← Today</span><span class="time">10:00 — 19:00</span></div>
+        <div class="hours-row"><span class="day">Friday</span><span class="time">10:00 — 20:00</span></div>
+        <div class="hours-row"><span class="day">Saturday</span><span class="time">09:00 — 18:00</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span class="time">11:00 — 16:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>Lumière<span>.</span></h3>
+      <p>Premium beauty treatments designed to enhance your natural radiance. Your transformation begins here.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Lumière Beauty Studio. All rights reserved. &nbsp;|&nbsp; <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms</a></p>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<div class="floating-cta">
+  <span class="float-tooltip">Call to Book</span>
+  <a href="tel:+12025550143" class="float-btn" title="Call Us">📞</a>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // MOBILE MENU
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // BEFORE/AFTER SLIDER
+  const slider = document.getElementById('baSlider');
+  const before = document.getElementById('baBefore');
+  const handle = document.getElementById('baHandle');
+  let dragging = false;
+  function updateSlider(e) {
+    const rect = slider.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    let pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+    before.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    handle.style.left = pct + '%';
+  }
+  slider.addEventListener('mousedown', e => { dragging = true; updateSlider(e); });
+  slider.addEventListener('touchstart', e => { dragging = true; updateSlider(e); }, {passive:true});
+  window.addEventListener('mousemove', e => { if (dragging) updateSlider(e); });
+  window.addEventListener('touchmove', e => { if (dragging) updateSlider(e); }, {passive:true});
+  window.addEventListener('mouseup', () => dragging = false);
+  window.addEventListener('touchend', () => dragging = false);
+
+  // PRICE CALCULATOR
+  let state = { treatment: { price: 85, dur: 60, key: 'facial' }, concern: 'glow', addons: [] };
+  const recs = {
+    facial: { glow: 'Your Signature Facial will include deep cleanse, vitamin C serum, and a glow-boost mask for luminous skin.', acne: 'Your Signature Facial will feature salicylic acid treatment, extractions, and a purifying clay mask.', aging: 'Your Signature Facial will incorporate peptide serum, firming massage, and collagen-boosting actives.', hydration: 'Your Signature Facial will include hyaluronic acid infusion, hydrating mask, and barrier repair serum.' },
+    antiage: { glow: 'Anti-Aging Treatment with micro-current lift, vitamin C brightening, and peptide finishing serum.', acne: 'Anti-Aging Treatment focused on scarring reduction, niacinamide serum, and resurfacing actives.', aging: 'Full Anti-Aging protocol: micro-current, retinol serum, firming peptides, and collagen mask.', hydration: 'Anti-Aging Treatment with plumping hyaluronic infusion, peptide serum, and barrier repair.' },
+    lash: { glow: 'Lash Lift + Tint in rich black for wide-open, glowing eyes — pairs beautifully with your facials.', acne: 'Lash Lift to open and define your eyes while your skin heals — gentle and non-comedogenic.', aging: 'Lash Lift + Tint for a natural eye-lift effect. Instantly more youthful without injections.', hydration: 'Lash Lift with conditioning treatment to keep lashes healthy, lifted, and defined.' },
+    brow: { glow: 'Brow Sculpt + Tint for defined, frame-perfect arches that complement your glowing skin.', acne: 'Gentle Brow Shaping avoiding sensitive skin areas — precision without irritation.', aging: 'Brow Lamination + Sculpt to lift and fill brows for a naturally youthful, structured look.', hydration: 'Brow Sculpt with nourishing brow serum application to promote growth and definition.' },
+    wax: { glow: 'Full Body Wax with rose-infused hard wax for ultra-smooth skin. A radiant finish head to toe.', acne: 'Gentle hard wax formula designed for sensitive skin — minimizes irritation and ingrown hairs.', aging: 'Full Body Wax followed by vitamin-enriched soothing lotion for silky, firm-feeling skin.', hydration: 'Body Wax with hydrating post-wax oil treatment. Leaves skin impossibly smooth and nourished.' },
+    body: { glow: 'Luxury Body Treatment: full exfoliation, brightening wrap, and aromatherapy massage for full-body radiance.', acne: 'Detox Body Treatment with charcoal scrub, purifying wrap, and calming massage.', aging: 'Firming Body Treatment: coffee scrub, tightening wrap, and contouring massage technique.', hydration: 'Hydration Body Treatment: rich sugar scrub, hyaluronic wrap, and nourishing oil massage.' }
+  };
+  function calcUpdate() {
+    const base = state.treatment.price;
+    const baseDur = state.treatment.dur;
+    const addonPrice = state.addons.reduce((s,a) => s + a.price, 0);
+    const addonDur = state.addons.reduce((s,a) => s + a.dur, 0);
+    document.getElementById('calcPrice').textContent = base + addonPrice;
+    document.getElementById('calcDur').textContent = `⏱ Estimated: ${baseDur + addonDur} minutes`;
+    document.getElementById('calcRec').textContent = (recs[state.treatment.key] && recs[state.treatment.key][state.concern]) || 'A personalized treatment tailored to your needs.';
+  }
+  function selectOpt(btn, group) {
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.calc-opt').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (group === 'treatment') state.treatment = { price: +btn.dataset.price, dur: +btn.dataset.dur, key: btn.dataset.key };
+    if (group === 'concern') state.concern = btn.dataset.key;
+    calcUpdate();
+  }
+  function toggleAddon(btn) {
+    btn.classList.toggle('active');
+    const addon = { price: +btn.dataset.price, dur: +btn.dataset.dur };
+    if (btn.classList.contains('active')) state.addons.push(addon);
+    else state.addons = state.addons.filter(a => a.price !== addon.price);
+    calcUpdate();
+  }
+
+  // LIVE NOTIFICATIONS
+  const notifications = [
+    { title: '🌟 Just Booked', body: 'Sophia reserved a Signature Facial for today' },
+    { title: '✨ New Client', body: 'Emma just booked her first Lash Lift & Tint' },
+    { title: '💎 Premium Session', body: 'Catherine booked an Anti-Aging Treatment' },
+    { title: '📅 Appointment', body: 'Olivia secured the last Saturday morning slot' },
+    { title: '🌸 Trending', body: 'Brow Sculpting is booked out for this week!' },
+    { title: '💬 5-Star Review', body: '"Best facial I\'ve ever had!" — Isabella C.' },
+  ];
+  let nIdx = 0;
+  function showToast() {
+    const n = notifications[nIdx % notifications.length]; nIdx++;
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `<div class="toast-title">${n.title}</div><div class="toast-body">${n.body}</div>`;
+    container.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 100);
+    setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, 4500);
+  }
+  setTimeout(() => showToast(), 3000);
+  setInterval(showToast, 9000);
+</script>
+</body>
+</html>
